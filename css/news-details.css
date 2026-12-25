@@ -205,7 +205,7 @@ html[lang="en"] #layout-content h2 .news-all {margin:0}
 
 .news-cite-panel{background:#fbf8f8}
 .news-cite-panel .news-caption{display:block;margin-bottom:4px}
-.news-cite-panel .bib-source{margin:0;padding:8px 10px;background:#fffafb;border:1px solid #efd6dc;border-radius:4px;white-space:pre-wrap;word-break:break-word;font:12px/1.55 'Courier New',monospace;color:#4a2b33;overflow-x:auto}
+.news-cite-panel .bib-source{margin:0;padding:8px 10px;background:#fffafb;border:1px solid #efd6dc;border-radius:4px;white-space:pre-wrap;word-break:break-word;font:12px/1.55 Monaco,'Courier New',monospace;color:#4a2b33;overflow-x:auto}
 /* 影响力面板：引用之外的解读 / 讨论（可视区最多 3 条，长列表按实际行高显示约 2.5 条） */
 .news-impact-panel{background:#fbf8f8}
 .news-impact-panel .news-caption{display:block;margin-bottom:4px}
@@ -230,6 +230,10 @@ html[lang="en"] .paper-results {max-width:100%}
 html[lang="en"] .paper-results table {text-align:left}
 html[lang="en"] .paper-results table :is(td,th){overflow-wrap:break-word;hyphens:auto}
 html[lang="en"] .news-detail-panel .bib-source {white-space:pre-wrap;overflow-wrap:anywhere}
+/* English controls use the Monaco face from fonts/. */
+html[lang="en"] .news-detail-btn,
+html[lang="en"] .news-all button,
+html[lang="en"] #back-to-top {font-family:Monaco,'Courier New',monospace}
 @media(max-width:640px){
   html[lang="en"] .news-all {margin:4px 0 4px 6px;flex-wrap:wrap}
   html[lang="en"] .news-detail {margin-right:0}
@@ -238,4 +242,75 @@ html[lang="en"] .news-detail-panel .bib-source {white-space:pre-wrap;overflow-wr
 @container(max-width:560px){
   html[lang="en"] .paper-results table:has(th:nth-child(4)) {display:block;overflow-x:auto;max-width:100%}
   html[lang="en"] .paper-results table:has(th:nth-child(4)) :is(td,th) {min-width:95px}
+}
+
+/* ─────────────────────────────────────────────────────────────
+   publications 页：按钮六色配色（Abstract / Method / Key Results /
+   Source Code / Cite / Impact，各用一套低饱和「墨色 + 淡彩」色阶）
+   状态：常态淡彩底 → hover 加深浮起 → 按下回落 → 展开(is-active) 实色反白
+   ───────────────────────────────────────────────────────────── */
+.news-detail-btn {
+  --btn-tint: #ffffff;
+  --btn-hover: #fbf1f3;
+  --btn-line: #d9b3bb;
+  --btn-ink: #8a2b3d;
+  --btn-solid: #8A2B3D;
+  --btn-glow: rgba(138, 43, 61, .26);
+  background: var(--btn-tint);
+  border-color: var(--btn-line);
+  color: var(--btn-ink);
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+              box-shadow .18s ease, transform .12s ease, filter .18s ease;
+}
+.news-detail-btn[data-tab="abstract"] {
+  --btn-tint: #EEF2FA; --btn-hover: #E1E9F6; --btn-line: #C8D4E8;
+  --btn-ink: #2D426E; --btn-solid: #354B7C; --btn-glow: rgba(53, 75, 124, .28);
+}
+.news-detail-btn[data-tab="pipeline"] {
+  --btn-tint: #EAF3EF; --btn-hover: #DCEDE5; --btn-line: #BFD9CE;
+  --btn-ink: #235A4B; --btn-solid: #2B6757; --btn-glow: rgba(43, 103, 87, .26);
+}
+.news-detail-btn[data-tab="results"] {
+  --btn-tint: #FBF2E2; --btn-hover: #F5E6C9; --btn-line: #E7D1A7;
+  --btn-ink: #7A4C0B; --btn-solid: #8C5B14; --btn-glow: rgba(140, 91, 20, .26);
+}
+.news-code-btn {
+  --btn-tint: #F0F1F3; --btn-hover: #E3E5E9; --btn-line: #CFD2D8;
+  --btn-ink: #3C414A; --btn-solid: #434955; --btn-glow: rgba(67, 73, 85, .26);
+}
+.news-cite-btn {
+  --btn-tint: #F8EAEC; --btn-hover: #F3DADF; --btn-line: #E3C2C9;
+  --btn-ink: #8A2B3D; --btn-solid: #8A2B3D; --btn-glow: rgba(138, 43, 61, .26);
+}
+.news-impact-btn {
+  --btn-tint: #F4EEF9; --btn-hover: #EBDFF5; --btn-line: #D9C7E8;
+  --btn-ink: #5A3980; --btn-solid: #62408A; --btn-glow: rgba(98, 64, 138, .28);
+}
+.news-detail-btn:hover {
+  background: var(--btn-hover);
+  border-color: var(--btn-ink);
+  color: var(--btn-ink);
+  transform: translateY(-1px);
+}
+.news-detail .news-detail-btn:focus-visible {
+  outline: 2px solid var(--btn-ink);
+  outline-offset: 2px;
+}
+.news-detail-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px var(--btn-glow);
+}
+.news-detail-btn.is-active {
+  background: var(--btn-solid);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 62%);
+  border-color: var(--btn-solid);
+  color: #ffffff;
+  box-shadow: 0 3px 12px var(--btn-glow), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.news-detail-btn.is-active:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+.news-detail .news-detail-actions a.news-code-btn:hover {
+  border-bottom-color: var(--btn-ink);
 }

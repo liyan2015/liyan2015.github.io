@@ -433,6 +433,7 @@
       button.type = 'button';
       button.id = panel.id + '-toggle';
       button.className = 'news-detail-btn';
+      button.dataset.tab = tab.key;
       button.textContent = tab.label;
       button.setAttribute('aria-controls',panel.id);
       button.setAttribute('aria-expanded','false');
@@ -652,6 +653,7 @@
   }
 
   function init() {
+    if (window.PUB_DETAILS) document.body.classList.add('page-publications');
     installBackToTop();
     const titles = new Set([language('课题组新闻', 'Recent News'), 'Conference Publications', 'Journal Publications']);
     const sections = new Map();
