@@ -460,6 +460,7 @@
 };
   // Percent labels and coordinates come from the same source cells.
   function plot(block, r, make) {
+    const en = !!window.PAPER_EN;
     const fig = make(block, 'figure');
     fig.className = 'result-plot';
     make(fig, 'figcaption', r.title);
@@ -492,26 +493,26 @@
       add(item,'value',value);
     }
     if(r.view==='bar') {
-      const x=axis((r.columns[1]==='相对变化'?'相对增幅':r.columns[1])+'（%）',0,r.max || 100,4);
+      const x=axis(en ? r.columns[1].replace(/ *\(%\)$/, '') + ' (%)' : (r.columns[1]==='相对变化'?'相对增幅':r.columns[1])+'（%）',0,r.max || 100,4);
       r.rows.forEach(([label,value])=>row(label,value,'0%',x(parseFloat(value.match(/[\d.]+/)[0])),null));
     } else if(r.view==='paired') {
-      const x=axis('每轮通信量（MB）',0,500,5);
+      const x=axis(en ? 'Communication per round (MB)' : '每轮通信量（MB）',0,500,5);
       r.rows.forEach(([name,values,change])=>{
         const [before,after]=values.split(' → ');
-        add(fig,'group',`${name}　总时间降低 ${change}`);
+        add(fig,'group',en ? `${name} · Total time reduced by ${change}` : `${name}　总时间降低 ${change}`);
         row('MaskCrypt',before,'0%',x(+before),null,'#577690');
         row('SelectiveShield',after,'0%',x(+after),null);
       });
     } else if(r.view==='range') {
-      const x=axis(r.columns[1]+'（%）',r.min,100,r.ticks);
+      const x=axis(en ? r.columns[1].replace(/ *\(%\)$/, '') + ' (%)' : r.columns[1]+'（%）',r.min,100,r.ticks);
       r.rows.forEach(([label,value])=>{
         const [a,b]=value.split('–').map(parseFloat);
         row(label,value,x(a),x(b),'range');
       });
     } else if(r.view==='error') {
-      const x=axis('任务成功率（%）',60,80,4);
+      const x=axis(en ? 'Task success rate (%)' : '任务成功率（%）',60,80,4);
       for(const index of [1,2]) {
-        add(fig,'group',r.columns[index].split('（')[0]);
+        add(fig,'group',r.columns[index].split(en ? ' (%)' : '（')[0]);
         r.rows.forEach(values=>{
           const [mean,sd]=values[index].split(' ± ').map(Number);
           row(values[0],values[index],x(mean-sd),x(mean+sd),x(mean));
@@ -552,7 +553,8 @@
     }
   }
   window.renderNewsResults = function (key, panel) {
-    const r = records[key] || (window.PUB_RESULTS && window.PUB_RESULTS[key]);
+    const source = records[key] || window.PUB_RESULTS?.[key];
+    const r = window.PAPER_EN ? {...source,...window.PAPER_EN.papers[key]} : source;
     if (!r) return false;
     const make = (parent, tag, value) => {
       const el = document.createElement(tag);

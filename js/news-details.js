@@ -273,10 +273,12 @@
     "shield-arxiv": "papers/journal/selectiveshield.bib"
   };
 
+  const en = window.PAPER_EN;
+  const language = (zh, english) => en ? english : zh;
   var TABS = [
-    { "key": "abstract", "label": "摘要", "tag": "p" },
-    { "key": "pipeline", "label": "技术流程", "tag": "ol" },
-    { "key": "results", "label": "关键结果", "tag": "ul" }
+    { "key": "abstract", "label": language("摘要", "Abstract"), "tag": "p" },
+    { "key": "pipeline", "label": language("技术流程", "Method"), "tag": "ol" },
+    { "key": "results", "label": language("关键结果", "Key Results"), "tag": "ul" }
   ];
 
 
@@ -285,6 +287,11 @@
     if (tab.key === "pipeline" && flow && window.FLOW_RENDERER) {
       var equations = window.NEWS_EQUATIONS && window.NEWS_EQUATIONS[version];
       if (!equations && window.PUB_EQUATIONS) equations = window.PUB_EQUATIONS[version];
+      if (en) {
+        const copy = en.papers[version];
+        flow = {...flow, name:copy.name, lead:copy.lead, steps:flow.steps.map((step,i) =>
+          ({...step, title:copy.steps[i][0], desc:copy.steps[i][1]}))};
+      }
       return window.FLOW_RENDERER.render(flow, container, equations);
     }
 
@@ -301,11 +308,11 @@
       if (links?.length) {
         const nav = document.createElement('nav');
         nav.className = 'publication-resources';
-        nav.setAttribute('aria-label','论文相关材料');
+        nav.setAttribute('aria-label',language('论文相关材料', 'Supplementary materials'));
         for (const [href,label] of links) {
           const a = document.createElement('a');
           a.href = href;
-          a.textContent = label;
+          a.textContent = en?.labels[label] || label;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           nav.append(a);
@@ -328,14 +335,14 @@
   function enhance(anchor) {
     const ownKey = anchor.dataset.news;
     const key = (window.PUB_ALIAS && window.PUB_ALIAS[ownKey]) || ownKey;
-    const data = NEWS_DETAILS[key] || (window.PUB_DETAILS && window.PUB_DETAILS[key]);
+    const data = en?.papers[anchor.dataset.result || key] || NEWS_DETAILS[key] || (window.PUB_DETAILS && window.PUB_DETAILS[key]);
     if (!data) return;
     const host = document.createElement('div');
     host.className = 'news-detail';
     const actions = document.createElement('div');
     actions.className = 'news-detail-actions';
     actions.setAttribute('role','group');
-    actions.setAttribute('aria-label',window.PUB_DETAILS ? '论文详情' : '新闻详情');
+    actions.setAttribute('aria-label',window.PUB_DETAILS ? language('论文详情', 'Paper details') : language('新闻详情', 'News details'));
     host.append(actions);
     anchor.closest('li').append(host);
     const entries = TABS.map(tab => {
@@ -364,6 +371,7 @@
           if (!rendered) buildContent(key,data,tab,panel,anchor.dataset.result || key);
         }
         panel.hidden = !open;
+        if (open && tab.key === 'pipeline') window.FLOW_RENDERER?.fit(panel);
         button.classList.toggle('is-active',open);
         button.setAttribute('aria-expanded',String(open));
       }
@@ -382,7 +390,7 @@
       code.href = anchor.dataset.code;
       code.target = '_blank';
       code.rel = 'noopener noreferrer';
-      code.textContent = '源代码';
+      code.textContent = language('源代码', 'Source Code');
       actions.append(code);
     }
     const bibKey = anchor.dataset.result || ownKey;
@@ -396,7 +404,7 @@
       cite.type = 'button';
       cite.id = panel.id + '-toggle';
       cite.className = 'news-detail-btn news-cite-btn';
-      cite.textContent = '引用';
+      cite.textContent = language('引用', 'Cite');
       cite.setAttribute('aria-controls',panel.id);
       cite.setAttribute('aria-expanded','false');
       panel.setAttribute('aria-labelledby',cite.id);
@@ -407,15 +415,15 @@
         if (open && state === 'idle') {
           state = 'loading';
           const label = document.createElement('strong');
-          label.textContent = '引用';
+          label.textContent = language('引用', 'Cite');
           label.className = 'news-caption';
           const pre = document.createElement('pre');
           pre.className = 'bib-source';
-          pre.textContent = '正在加载 BibTeX…';
+          pre.textContent = language('正在加载 BibTeX…', 'Loading BibTeX…');
           panel.append(label, pre);
           const fallback = () => {
             const embedded = window.NEWS_BIB_TEXT && window.NEWS_BIB_TEXT[bibFile];
-            pre.textContent = embedded ? embedded : '无法加载引用文件：' + bibFile;
+            pre.textContent = embedded ? embedded : language('无法加载引用文件：', 'Could not load BibTeX from ') + bibFile;
             state = 'done';
           };
           const fill = text => { pre.textContent = text.trim(); state = 'done'; };
@@ -451,9 +459,9 @@
     const button = document.createElement('button');
     button.id = 'back-to-top';
     button.type = 'button';
-    button.title = '回到顶部';
+    button.title = language('回到顶部', 'Back to top');
     button.setAttribute('aria-label',button.title);
-    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16M5 14l7-7 7 7M12 7v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>回到顶部</span>';
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16M5 14l7-7 7 7M12 7v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + button.title + '</span>';
     function sync() { button.hidden = window.scrollY < 160; }
     button.onclick = () => {
       const first = document.querySelector('#layout-content a');
@@ -466,14 +474,12 @@
     window.addEventListener('pageshow',sync);
   }
 
-  function init() {
-    installBackToTop();
-    const items = Array.from(document.querySelectorAll('.news-extra'),enhance).filter(Boolean);
-    const heading = Array.from(document.querySelectorAll('#layout-content h2')).find(h=>h.textContent.trim()==='课题组新闻');
-    if (!heading || !items.length) return;
+  function addControls(heading, items) {
     const group = document.createElement('span');
     group.className = 'news-all';
-    ['全部展开','全部收起'].forEach((label,i)=>{
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label',heading.textContent.trim());
+    [language('全部展开', 'Expand all'),language('全部收起', 'Collapse all')].forEach((label,i)=>{
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
@@ -481,6 +487,24 @@
       group.append(button);
     });
     heading.append(group);
+  }
+
+  function init() {
+    installBackToTop();
+    const titles = new Set([language('课题组新闻', 'Recent News'), 'Conference Publications', 'Journal Publications']);
+    const sections = new Map();
+    let current;
+    for (const node of document.querySelectorAll('#layout-content h2, #layout-content .news-extra')) {
+      if (node.matches('h2')) {
+        current = titles.has(node.textContent.trim()) ? node : null;
+        continue;
+      }
+      const setOpen = enhance(node);
+      if (!current || !setOpen) continue;
+      if (!sections.has(current)) sections.set(current, []);
+      sections.get(current).push(setOpen);
+    }
+    sections.forEach((items,heading)=>addControls(heading,items));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init);
   else init();

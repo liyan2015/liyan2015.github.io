@@ -88,6 +88,9 @@
 /* News controls */
 .news-all {display:inline-flex;gap:7px;margin-left:15px;vertical-align:middle;white-space:nowrap}
 .news-all button {border:1px solid #d9b3bb;color:#93273e;background:white;font:500 13px/1.6 sans-serif;border-radius:5px;padding:2px 11px;cursor:pointer}
+html[lang="en"] .news-all button {font-family:MerriweatherSans-Regular,sans-serif;font-weight:400}
+html[lang="en"] #layout-content h2:has(.news-all) {display:flex;align-items:center;flex-wrap:wrap;gap:4px 15px}
+html[lang="en"] #layout-content h2 .news-all {margin:0}
 .news-all button:first-child,.news-all button:hover{color:white;background:#a42a44;border-color:#a42a44}
 .news-all button:first-child:hover{background:#78172e}
 .news-detail button:focus-visible,.news-all button:focus-visible,.flowchart-scroll:focus-visible{outline:2px solid #23658d;outline-offset:2px}
@@ -206,3 +209,21 @@
 .news-detail .flow-card-formula{overflow-wrap:normal}
 .news-detail .news-detail-actions a.news-code-btn{display:inline-flex;align-items:center;text-decoration:none}
 .news-detail .news-detail-actions a.news-code-btn:hover{border-bottom:1px solid #B8394D}
+
+/* Keep English controls and long terms inside their own panels. */
+html[lang="en"] .news-detail-btn {white-space:nowrap}
+html[lang="en"] .news-detail-panel .flow-card-desc {overflow-wrap:normal;hyphens:auto;text-align:left}
+html[lang="en"] .flow-step-title {text-wrap:balance;overflow-wrap:normal}
+html[lang="en"] .paper-results {max-width:100%}
+html[lang="en"] .paper-results table {text-align:left}
+html[lang="en"] .paper-results table :is(td,th){overflow-wrap:break-word;hyphens:auto}
+html[lang="en"] .news-detail-panel .bib-source {white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:640px){
+  html[lang="en"] .news-all {margin:4px 0 4px 6px;flex-wrap:wrap}
+  html[lang="en"] .news-detail {margin-right:0}
+  html[lang="en"] .news-detail-btn {font-size:13px}
+}
+@container(max-width:560px){
+  html[lang="en"] .paper-results table:has(th:nth-child(4)) {display:block;overflow-x:auto;max-width:100%}
+  html[lang="en"] .paper-results table:has(th:nth-child(4)) :is(td,th) {min-width:95px}
+}

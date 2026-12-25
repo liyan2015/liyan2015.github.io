@@ -126,7 +126,30 @@ a, a > tt {
 }
 
 a:hover {
-	border-bottom: 1px gray dotted;
+	border-bottom: none;
+}
+
+a:not(.news-detail-btn),
+#layout-menu a:not(.news-detail-btn),
+div#footer a:not(.news-detail-btn) {
+	text-decoration: none;
+	border-radius: 2px;
+	transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+a:not(.news-detail-btn):hover,
+a:not(.news-detail-btn):focus-visible,
+#layout-menu a:not(.news-detail-btn):hover,
+#layout-menu a:not(.news-detail-btn):focus-visible,
+#layout-menu a.current:not(.news-detail-btn):hover,
+#layout-menu a.current:not(.news-detail-btn):focus-visible,
+div#footer a:not(.news-detail-btn):hover,
+div#footer a:not(.news-detail-btn):focus-visible {
+	color: #8a1f33;
+	background: rgba(184, 57, 77, 0.10);
+	box-shadow: 0 0 0 2px rgba(184, 57, 77, 0.05);
+	border-bottom: none;
+	outline: none;
 }
 
 #layout-menu a.current:link, #layout-menu a.current:visited {

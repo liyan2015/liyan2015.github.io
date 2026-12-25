@@ -1,5 +1,6 @@
 // Illustrations are schematic. All labels are placed in the SVG coordinate system.
 (() => {
+  const en=window.PAPER_EN;
   const red='#af304a', blue='#29658c', teal='#107969', grey='#c9d7e0', ink='#21394c';
   const esc = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   function illustration(step) {
@@ -9,7 +10,7 @@
     const rect=(x,y,w,h,c,r=2)=>svg+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
     const dot=(x,y,r,c)=>svg+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
     const line=(path,c=blue,w=2,dash='none')=>svg+=`<path d="${path}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${dash}"/>`;
-    const text=(x,y,t,c=ink)=>svg+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" fill="${c}">${esc(t)}</text>`;
+    const text=(x,y,t,c=ink)=>svg+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="${en ? 11 : 12}" fill="${c}">${esc(en?.labels[t] ?? t)}</text>`;
     function box(x,y,t,c=blue,w=74){rect(x-w/2,y-11,w,22,c,5);text(x,y,t,'white');}
     function arrow(x,y,end){line(`M${x} ${y}H${end}m-5 -4l5 4-5 4`,ink,1.5);}
     const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
@@ -52,7 +53,7 @@
         ()=>{fork('动作校验','直接执行','专家介入');footer('仅在不可靠时求助')}
       ],
       p3forecast:[
-        ()=>{line('M72 12L82 49M83 36L93 73M120 16L130 53',grey,1.5,'3 3');wave(50,29,blue);wave(50,66,red,10);text(22,26,'真实');text(22,63,'合成');footer('比较峰谷的时序模式')},
+        ()=>{line('M72 12L82 49M83 36L93 73M120 16L130 53',grey,1.5,'3 3');wave(50,29,blue);wave(50,66,red,10);text(22,26,'真实');text(en ? 25 : 22,63,'合成');footer('比较峰谷的时序模式')},
         ()=>{[16,42,68].forEach((y,j)=>{cloud(31,y+4,blue);line(`M57 ${y}L137 42`,teal,[2,6,3][j])});model(143,24,teal,4);footer('线越粗，聚合权重越高')},
         ()=>{box(39,40,'生成器');arrow(78,40,93);wave(98,27,blue);wave(98,65,teal);footer('补充本地缺少的负载模式')},
         ()=>{wave(9,49,blue);line('M106 10V70',grey);line('M103 49l22 -19 18 12 18 -24 29 20',red,2.6,'5 4');text(52,84,'历史');text(151,84,'预测',red)}
@@ -145,7 +146,7 @@
     if (step.scene) {
       window.drawPublicationStep(step.scene, {rect,dot,line,text,box,arrow,repeat,shape,at,bolt,car,lock,person,pin,road,wave,model,bars,cloud,matrix,nodes,meter,curve,blue,red,teal,grey,ink,gold,pale,white});
     } else scenes[paper][i]();
-    return `<svg class="flow-art" viewBox="0 0 204 100" role="img" aria-label="${esc(step.title)}示意图">${svg}</svg>`;
+    return `<svg class="flow-art" viewBox="0 0 204 100" role="img" aria-label="${esc(step.title)}${en ? ' diagram' : '示意图'}">${svg}</svg>`;
   }
   function fitFormula(box) {
     const tex = box.querySelector('.formula-tex');
@@ -166,14 +167,14 @@
     const chart=document.createElement('div');
     chart.className='flowchart';
     chart.innerHTML=`<div class="flowchart-head"><b>${esc(flow.name)}</b>${esc(flow.lead)}</div>
-      <div class="flowchart-scroll" tabindex="0" role="region" aria-label="${esc(flow.name)} 技术流程">
+      <div class="flowchart-scroll" tabindex="0" role="region" aria-label="${esc(flow.name)} ${en ? 'method' : '技术流程'}">
         <div class="flowchart-track">${flow.steps.map((s,i)=>{
           const eq = eqByStep.get(i+1);
           return `<article class="flow-card${i+1===flow.focus?' focus-step':''}" data-step="${i+1}">
           <div class="flow-step-title"><span>0${i+1}</span>${esc(s.title)}</div>
           ${illustration(s)}
           <p class="flow-card-desc">${esc(s.desc)}</p>${eq ? `
-          <div class="flow-card-formula" data-step="${i+1}"><div class="formula-tex"></div><span class="formula-ref">原文${esc(eq.ref || '')}</span></div>` : ''}</article>`;
+          <div class="flow-card-formula" data-step="${i+1}"><div class="formula-tex"></div><span class="formula-ref">${esc(en ? en.reference(eq.ref) : '原文'+eq.ref)}</span></div>` : ''}</article>`;
         }).join('')}</div>
       </div>`;
     chart.querySelectorAll('.flow-card-formula').forEach(box => {
@@ -196,7 +197,7 @@
     const scroller=chart.querySelector('.flowchart-scroll');
     const nav=document.createElement('div');
     nav.className='flow-nav';
-    nav.innerHTML='<span>横向浏览</span><button type="button" aria-label="向左查看步骤">←</button><button type="button" aria-label="向右查看步骤">→</button>';
+    nav.innerHTML=en ? '<span>Scroll through steps</span><button type="button" aria-label="Previous step">←</button><button type="button" aria-label="Next step">→</button>' : '<span>横向浏览</span><button type="button" aria-label="向左查看步骤">←</button><button type="button" aria-label="向右查看步骤">→</button>';
     const [prev,next]=nav.querySelectorAll('button');
     function update(){
       prev.disabled=scroller.scrollLeft<1;
@@ -227,5 +228,5 @@
   document.fonts?.addEventListener('loadingdone', () => {
     requestAnimationFrame(() => document.querySelectorAll('.flow-card-formula').forEach(fitFormula));
   });
-  window.FLOW_RENDERER={render};
+  window.FLOW_RENDERER={render, fit(panel) { panel.querySelectorAll('.flow-card-formula').forEach(fitFormula); }};
 })();
