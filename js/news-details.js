@@ -273,6 +273,85 @@
     "shield-arxiv": "papers/journal/selectiveshield.bib"
   };
 
+  /* 引用之外的解读/讨论（影响力面板）：每条含网页标题、网址、评价概括 */
+  var NEWS_IMPACT = {
+    "shelora": [
+      {
+        "title": "Flower Labs 在 LinkedIn 介绍 SHE-LoRA 的选择性加密方法",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539723187228495872",
+        "note": "Flower Labs（2026-12-18）介绍了 SHE-LoRA 如何在不同算力的设备上保护模型更新，并引用了 OpenLLaMA-3B 的通信和加密开销对比结果。",
+        "noteEn": "Flower Labs (2026-12-18) describes how SHE-LoRA protects model updates across devices with different compute budgets and highlights the reported communication and encryption costs on OpenLLaMA-3B.",
+        "titleEn": "Flower Labs on selective encryption with SHE-LoRA"
+      },
+      {
+        "title": "[ICLR 2026] 联邦大模型不上传数据就安全吗？SHE-LoRA 只加密敏感参数",
+        "url": "https://mp.weixin.qq.com/s/t9z6E6Bk9BnLTyJ3clj5HQ",
+        "note": "公众号「Edge Intelligence Learning」2026-12-18 长文：逐步讲解四步方法（加密列协商 → 列交换与分块选择性加密 → 明文/密文分组聚合 → 重参数化），引用 −99.87% 加密时间、−99.71% 通信量等数字，并单列半诚实攻击者假设与边界。",
+        "noteEn": "Long-form Chinese article by the WeChat account 'Edge Intelligence Learning' (2026-12-18): walks through the four-step method and the reported -99.87% encryption time / -99.71% communication, and spells out the semi-honest threat model and its limits.",
+        "titleEn": "[ICLR 2026] Is keeping data local enough? SHE-LoRA encrypts only sensitive parameters"
+      },
+      {
+        "title": "[论文解读] SHE-LoRA: Selective Homomorphic Encryption for Federated Tuning with Heterogeneous LoRA",
+        "url": "https://papernotes.org/ICLR2026/llm_safety/she-lora_selective_homomorphic_encryption_for_federated_tuning_with_heterogeneou/",
+        "note": "AI Paper Notes 的 AI 辅助阅读笔记，梳理列交换、聚合方法与实验结果。",
+        "noteEn": "This AI-assisted reading note covers column swapping, aggregation and the reported experimental results.",
+        "titleEn": "Paper Notes · SHE-LoRA: Selective Homomorphic Encryption for Federated Tuning with Heterogeneous LoRA"
+      }
+    ],
+    "adaplDp": [
+      {
+        "title": "知乎 · 通信相关论文开源代码本周推荐（2025-05-18）",
+        "titleEn": "Zhihu · Weekly open-source picks in communications research (2025-05-18)",
+        "url": "https://zhuanlan.zhihu.com/p/1907411243213517158",
+        "note": "「网络与通信」将 AdapLDP-FL 列为当期首篇推荐，介绍其隐私保护与模型效用之间的权衡，并附上论文和开源代码。",
+        "noteEn": "The weekly roundup lists AdapLDP-FL first, outlines the trade-off between privacy and model utility, and links to the paper and code."
+      }
+    ],
+    "p3-ipdps": [
+      {
+        "title": "知乎 · IEEE IPDPS 2025 开源代码汇总",
+        "titleEn": "Zhihu · Open-source projects at IEEE IPDPS 2025",
+        "url": "https://zhuanlan.zhihu.com/p/1945606640654082420",
+        "note": "「网络与通信」（2025-08-31）将 P3Forecast 会议版列为第 2 项，介绍其联邦生成对抗网络负载预测方法，并附上项目代码。",
+        "noteEn": "This roundup (2025-08-31) lists the IPDPS paper as its second entry, summarizes how P3Forecast uses federated GANs to forecast workloads, and links to the code."
+      }
+    ],
+    "abhe": [
+      {
+        "title": "知乎 · 通信相关论文开源代码本周推荐（2024-03-17）",
+        "titleEn": "Zhihu · Weekly open-source picks in communications research (2024-03-17)",
+        "url": "https://www.zhihu.com/en/article/687422331",
+        "note": "「网络与通信」在第 9 项介绍了跨设备联邦学习中的自适应批量同态加密方法。该条目的代码标签与论文不符，项目代码请见上方“源代码”。",
+        "noteEn": "Entry 9 covers adaptive batch homomorphic encryption for cross-device federated learning. The roundup’s code label does not match the paper. Use the Source Code button above for the project."
+      }
+    ],
+    "deeptrack": [
+      {
+        "title": "ML Identifies Health Disparities — IEEE Computer Society Tech News",
+        "titleEn": "ML Identifies Health Disparities — IEEE Computer Society Tech News",
+        "url": "https://www.computer.org/publications/tech-news/research/ml-improving-pandemic-health-care/",
+        "note": "IEEE Computer Society Tech News 专题（2022-02-07）：以 Black History Month 系列文章介绍 DeepTrack 用地理信息与机器学习识别健康差异的社会/结构决定因素，并转载论文摘要；属媒体专题报道，无独立技术评议。",
+        "noteEn": "IEEE Computer Society Tech News feature (2022-02-07): part of its Black History Month series, it describes how DeepTrack uses geospatial data and machine learning to identify social and structural determinants of health disparities, and reprints the abstract."
+      }
+    ],
+    "mobiambulance": [
+      {
+        "title": "Location Data in Action: MobiAmbulance — X-Mode",
+        "titleEn": "Location Data in Action: MobiAmbulance — X-Mode",
+        "url": "https://web.archive.org/web/20220928021519/https://xmode.io/location-data-in-action-mobi-ambulance/",
+        "note": "数据提供方 X-Mode 的博客案例文章（Wayback 存档；原站已不可访问）：按「问题—方案—结果」介绍 MobiAmbulance 如何用人群移动数据为灾后救护车调度，并称其为首个面向动态灾变条件的救护车调度工作。",
+        "noteEn": "Blog case study from the location-data provider X-Mode (Wayback archive; the original site is no longer reachable): explains MobiAmbulance in problem–solution–results form and calls it the first ambulance-dispatching work for dynamic catastrophic conditions."
+      },
+      {
+        "title": "Announcing Picket: Location Data for Social Impact, from X-Mode",
+        "titleEn": "Announcing Picket: Location Data for Social Impact, from X-Mode",
+        "url": "https://web.archive.org/web/20231129113705/https://xmode.io/picket-xmode-data-for-good-social-impact/",
+        "note": "X-Mode 发布 Picket 计划的博客文章（Wayback 存档）：文中以「向 UVA 学生提供数据、由学生设计出应急车辆数据驱动调度系统 MobiAmbulance」为例说明位置数据的公益用途；属顺带提及。",
+        "noteEn": "X-Mode blog post announcing its Picket programme (Wayback archive): cites MobiAmbulance — a data-driven dispatching system for emergency vehicles designed by UVA students using X-Mode data — as an example of location data for social good; a passing mention."
+      }
+    ]
+  };
+
   const en = window.PAPER_EN;
   const language = (zh, english) => en ? english : zh;
   var TABS = [
@@ -441,6 +520,81 @@
         cite.setAttribute('aria-expanded',String(open));
       }
       cite.onclick = () => {
+        const open = panel.hidden;
+        if (host.classList.contains('news-multi')) {
+          show(open);
+          if (entries.every(e=>e.panel.hidden)) host.classList.remove('news-multi');
+        } else entries.forEach(e=>e.show(open && e.panel===panel));
+      };
+      entries.push({show,panel});
+    }
+    const impactKey = anchor.dataset.result || key;
+    const impacts = NEWS_IMPACT[impactKey];
+    if (impacts && impacts.length) {
+      const impact = document.createElement('button');
+      const panel = document.createElement('section');
+      panel.id = 'news-detail-panel-' + (++panelCounter);
+      panel.className = 'news-detail-panel news-impact-panel';
+      panel.hidden = true;
+      impact.type = 'button';
+      impact.id = panel.id + '-toggle';
+      impact.className = 'news-detail-btn news-impact-btn';
+      impact.textContent = language('影响力', 'Impact');
+      impact.setAttribute('aria-controls',panel.id);
+      impact.setAttribute('aria-expanded','false');
+      panel.setAttribute('aria-labelledby',impact.id);
+      actions.append(impact);
+      host.append(panel);
+      let built = false;
+      let sizeList;
+      function show(open) {
+        if (open && !built) {
+          built = true;
+          const label = document.createElement('strong');
+          label.textContent = language('影响力', 'Impact');
+          label.className = 'news-caption';
+          const list = document.createElement('div');
+          list.className = 'news-impact-list';
+          list.tabIndex = 0;
+          list.setAttribute('role', 'list');
+          impacts.forEach(function (item) {
+            const wrap = document.createElement('div');
+            wrap.className = 'news-impact-item';
+            wrap.setAttribute('role', 'listitem');
+            const title = document.createElement('p');
+            title.className = 'news-impact-title';
+            const tlink = document.createElement('a');
+            tlink.href = item.url;
+            tlink.target = '_blank';
+            tlink.rel = 'noopener noreferrer';
+            tlink.textContent = (en && item.titleEn) || item.title;
+            title.append(tlink);
+            const note = document.createElement('p');
+            note.className = 'news-impact-note';
+            note.textContent = (en && item.noteEn) || item.note;
+            wrap.append(title, note);
+            list.append(wrap);
+          });
+          list.setAttribute('aria-labelledby', impact.id);
+          panel.append(label, list);
+          // Measure wrapped rows so the same number of entries fits at any width.
+          if (list.children.length > 3) {
+            const rows = Array.from(list.children).slice(0, 3);
+            sizeList = () => {
+              if (panel.hidden) return;
+              const [first, second, third] = rows.map(row => row.getBoundingClientRect().height);
+              list.style.maxHeight = Math.ceil(first + second + third / 2) + 'px';
+            };
+            const observer = new ResizeObserver(sizeList);
+            rows.forEach(row => observer.observe(row));
+          }
+        }
+        panel.hidden = !open;
+        if (open && sizeList) sizeList();
+        impact.classList.toggle('is-active', open);
+        impact.setAttribute('aria-expanded', String(open));
+      }
+      impact.onclick = () => {
         const open = panel.hidden;
         if (host.classList.contains('news-multi')) {
           show(open);

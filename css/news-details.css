@@ -204,6 +204,16 @@ html[lang="en"] #layout-content h2 .news-all {margin:0}
 .news-cite-panel{background:#fbf8f8}
 .news-cite-panel .news-caption{display:block;margin-bottom:4px}
 .news-cite-panel .bib-source{margin:0;padding:8px 10px;background:#fffafb;border:1px solid #efd6dc;border-radius:4px;white-space:pre-wrap;word-break:break-word;font:12px/1.55 'Courier New',monospace;color:#4a2b33;overflow-x:auto}
+/* 影响力面板：引用之外的解读 / 讨论（可视区最多 3 条，长列表按实际行高显示约 2.5 条） */
+.news-impact-panel{background:#fbf8f8}
+.news-impact-panel .news-caption{display:block;margin-bottom:4px}
+.news-impact-list{overflow-y:auto;scrollbar-color:#c097a1 transparent;-webkit-overflow-scrolling:touch;padding-right:6px;scrollbar-width:thin}
+.news-impact-list:focus-visible{outline:2px solid #23658d;outline-offset:2px}
+.news-impact-item{padding:7px 0 5px;border-top:1px dashed #e8d2d7}
+.news-impact-item:first-child{border-top:0;padding-top:0}
+.news-impact-item p{margin:0;font-size:0.95em;line-height:1.55}
+.news-impact-title a{color:#8a2b3d;text-decoration:none;border-bottom:1px solid #e6c3ca}
+.news-impact-title a:hover{border-bottom-color:#B8394D}
 .publication-resources{display:flex;gap:5px 16px;flex-wrap:wrap;margin-top:7px;font-size:13px}
 #layout-content li:has(.news-extra) {overflow-wrap:anywhere}
 .news-detail .flow-card-formula{overflow-wrap:normal}
