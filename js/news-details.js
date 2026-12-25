@@ -253,7 +253,6 @@
   };
 
   var panelCounter = 0;
-  var lastExpandedPanel = null;
 
   var BIB_FILES = {
     "selectiveshield": "papers/journal/selectiveshield.bib",
@@ -451,7 +450,6 @@
           if (!rendered) buildContent(key,data,tab,panel,anchor.dataset.result || key);
         }
         panel.hidden = !open;
-        if (open) lastExpandedPanel = panel;
         if (open && tab.key === 'pipeline') window.FLOW_RENDERER?.fit(panel);
         button.classList.toggle('is-active',open);
         button.setAttribute('aria-expanded',String(open));
@@ -518,7 +516,6 @@
           }
         }
         panel.hidden = !open;
-        if (open) lastExpandedPanel = panel;
         cite.classList.toggle('is-active',open);
         cite.setAttribute('aria-expanded',String(open));
       }
@@ -593,7 +590,6 @@
           }
         }
         panel.hidden = !open;
-        if (open) lastExpandedPanel = panel;
         if (open && sizeList) sizeList();
         impact.classList.toggle('is-active', open);
         impact.setAttribute('aria-expanded', String(open));
@@ -623,14 +619,11 @@
     function sync() { button.hidden = window.scrollY < 160; }
     button.onclick = () => {
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-      let target = (lastExpandedPanel && lastExpandedPanel.isConnected && !lastExpandedPanel.hidden) ? lastExpandedPanel : null;
-      if (!target) {
-        for (const panel of document.querySelectorAll('.news-detail-panel')) {
-          if (!panel.hidden) { target = panel; break; }
-        }
-      }
-      if (target) {
-        target.scrollIntoView({block:'start',behavior:reduce});
+      // 跳到第一个「至少展开了一个面板」的条目（按文档顺序）
+      const open = document.querySelector('.news-detail-panel:not([hidden])');
+      if (open) {
+        const host = open.closest('.news-detail') || open;
+        host.scrollIntoView({block:'start',behavior:reduce});
         return;
       }
       const first = document.querySelector('#layout-content a');
@@ -652,10 +645,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
-      button.onclick = () => {
-        items.forEach(setOpen=>setOpen(i===0));
-        if (i===0) lastExpandedPanel = null;
-      };
+      button.onclick = () => items.forEach(setOpen=>setOpen(i===0));
       group.append(button);
     });
     heading.append(group);
