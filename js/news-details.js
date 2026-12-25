@@ -253,6 +253,7 @@
   };
 
   var panelCounter = 0;
+  var lastExpandedPanel = null;
 
   var BIB_FILES = {
     "selectiveshield": "papers/journal/selectiveshield.bib",
@@ -450,6 +451,7 @@
           if (!rendered) buildContent(key,data,tab,panel,anchor.dataset.result || key);
         }
         panel.hidden = !open;
+        if (open) lastExpandedPanel = panel;
         if (open && tab.key === 'pipeline') window.FLOW_RENDERER?.fit(panel);
         button.classList.toggle('is-active',open);
         button.setAttribute('aria-expanded',String(open));
@@ -483,7 +485,7 @@
       cite.type = 'button';
       cite.id = panel.id + '-toggle';
       cite.className = 'news-detail-btn news-cite-btn';
-      cite.textContent = language('引用', 'Cite');
+      cite.textContent = language('我要引用', 'Cite');
       cite.setAttribute('aria-controls',panel.id);
       cite.setAttribute('aria-expanded','false');
       panel.setAttribute('aria-labelledby',cite.id);
@@ -516,6 +518,7 @@
           }
         }
         panel.hidden = !open;
+        if (open) lastExpandedPanel = panel;
         cite.classList.toggle('is-active',open);
         cite.setAttribute('aria-expanded',String(open));
       }
@@ -590,6 +593,7 @@
           }
         }
         panel.hidden = !open;
+        if (open) lastExpandedPanel = panel;
         if (open && sizeList) sizeList();
         impact.classList.toggle('is-active', open);
         impact.setAttribute('aria-expanded', String(open));
@@ -618,9 +622,20 @@
     button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16M5 14l7-7 7 7M12 7v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + button.title + '</span>';
     function sync() { button.hidden = window.scrollY < 160; }
     button.onclick = () => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      let target = (lastExpandedPanel && lastExpandedPanel.isConnected && !lastExpandedPanel.hidden) ? lastExpandedPanel : null;
+      if (!target) {
+        for (const panel of document.querySelectorAll('.news-detail-panel')) {
+          if (!panel.hidden) { target = panel; break; }
+        }
+      }
+      if (target) {
+        target.scrollIntoView({block:'start',behavior:reduce});
+        return;
+      }
       const first = document.querySelector('#layout-content a');
       if(first) first.focus({preventScroll:true});
-      window.scrollTo({top:0,left:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      window.scrollTo({top:0,left:0,behavior:reduce});
     };
     sync();
     document.body.append(button);
@@ -637,7 +652,10 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
-      button.onclick = () => items.forEach(setOpen=>setOpen(i===0));
+      button.onclick = () => {
+        items.forEach(setOpen=>setOpen(i===0));
+        if (i===0) lastExpandedPanel = null;
+      };
       group.append(button);
     });
     heading.append(group);

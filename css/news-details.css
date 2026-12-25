@@ -43,6 +43,7 @@
 
 .news-detail-panel {
   margin: 6px 0 2px 0;
+  scroll-margin-top: 16px;
   padding: 8px 13px;
   background: #fbf8f8;
   border-left: 3px solid #B8394D;
